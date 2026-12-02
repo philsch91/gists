@@ -67,6 +67,19 @@ kubectl get pod
 kubectl get pod <pod-name>
 kubectl get pod/<pod-name>
 kubectl get pod/<pod-name> -o jsonpath='{.spec.containers[*].name}'
+kubectl get pod -A|--all-namespaces [--field-selector status.phase=<Pending|Running>] [-o jsonpath='{.items[*].status.conditions}']
+
+# range .items[*].status
+kubectl get pods -A --field-selector=status.phase=Pending -o jsonpath='{range .items[*].status.conditions[*]}{.status}{" "}{.reason}{"\n"}{end}'
+kubectl get pods -A --field-selector=status.phase=Pending -o jsonpath='{range .items[*].status.conditions[?(@.reason=="<ContainersNotReady|ContainersNotInitialized|Unschedulable>")]}{.status}{" "}{.reason}{"\n"}{end}'
+
+# range .items[*]
+kubectl get pods -A --field-selector=status.phase=Pending -o jsonpath='{range .items[*]}{.metadata.namespace}{"/"}{.metadata.name}{" "}{.status.conditions[?(@.reason=="Unschedulable")].reason}{"\n"}{end}' | grep 'Unschedulable'
+
+# range .items[*] + range .status.conditions
+kubectl get pods -A --field-selector=status.phase=Pending -o jsonpath='{range .items[*]}{.metadata.namespace}{"/"}{.metadata.name}{" "}{"status.phase:"}{.status.phase}{" "}{range .status.conditions[*]}{"status.conditions.type:"}{.type}{" "}{"status.conditions.status:"}{.status}{" "}{"status.conditions.reason:"}{.reason}{" "}{end}{"\n"}{end}'
+
+kubectl get pods -A --field-selector=status.phase=Pending -o jsonpath='{range .items[*]}{.metadata.namespace}{"/"}{.metadata.name}{" "}{"status.phase:"}{.status.phase}{" "}{range .status.conditions[?(@.reason=="ContainersNotReady")]}{"status.conditions.reason:"}{.reason}{" "}{end}{"\n"}{end}'
 ```
 
 ### get configmap
