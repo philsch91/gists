@@ -105,6 +105,44 @@ provider "azurerm" {
 }
 ```
 
+## variables.tf
+```
+variable "cluster_service_accounts" {
+  description = "Per-cluster OIDC issuer URL and trusted Kubernetes ServiceAccounts, plus a map of AWS regions to Secrets Manager secret-name patterns the role may read and write."
+  type = map(object({
+    oidc_url = string
+    region   = string
+    service_accounts = list(object({
+      namespace       = string
+      service_account = string
+    }))
+    secret_names      = list(string)
+    secrets_by_region = map(list(string))
+  }))
+
+  default = {
+    "k8s-nonprod" = {
+      oidc_url = "oidc.eks.eu-central-1.amazonaws.com/id/1234ABCD"
+      region   = "eu-central-1"
+      service_accounts = [
+        { namespace = "app-monitor", service_account = "app-monitor-backend" }
+      ]
+
+      secret_names = [
+        "app/grafana/*",
+        "app/app-monitor/*",
+        "app/fluentbit/nonprod-secret-??????",
+      ]
+
+      secrets_by_region = {
+        "eu-central-1" = ["app/grafana/*", "app/app-monitor/*", "app/fluentbit/nonprod-secret-??????"]
+        "eu-west-3"    = ["app/fluentbit/nonprod-secret-??????"]
+      }
+    }
+  }
+}
+```
+
 ## main.tf
 ```
 # The attribute `${data.aws_caller_identity.current.account_id}` will be current account number.
@@ -115,6 +153,42 @@ data "aws_region" "current" {}  # data.aws_region.current.name
 locals {
   account_id  = data.aws_caller_identity.current.account_id
   region      = data.aws_region.current.name
+}
+
+data "aws_iam_policy_document" "secrets_manager" {
+  for_each = var.cluster_service_accounts
+
+  statement {
+    sid    = "ManageAppSecrets"
+    effect = "Allow"
+    actions = [
+      "secretsmanager:GetSecretValue",
+      "secretsmanager:PutSecretValue",
+    ]
+    resources = flatten([
+      for region, secret_names in each.value.secrets_by_region : [
+        for name in secret_names :
+        "arn:aws:secretsmanager:${region}:${data.aws_caller_identity.current.account_id}:secret:${name}"
+      ]
+    ])
+  }
+
+  dynamic "statement" {
+    for_each = each.value.secrets_by_region
+    iterator = region_secrets
+
+    content {
+      effect = "Allow"
+      actions = [
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:PutSecretValue",
+      ]
+      resources = [
+        for name in region_secrets.value :
+        "arn:aws:secretsmanager:${region_secrets.key}:${data.aws_caller_identity.current.account_id}:secret:${name}"
+      ]
+    }
+  }
 }
 ```
 
