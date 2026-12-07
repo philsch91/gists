@@ -310,7 +310,7 @@ metadata:
   name: <namespace-name>
 ```
 
-## AppProject.v1alpha1.argoproj.io
+## AppProjects.argoproj.io
 
 Define `AppProject`s with `helm.sh/resource-policy: keep` and `argocd.argoproj.io/sync-options: Delete=false,Prune=false` in `.metadata.annotations`, and `- resources-finalizer.argocd.argoproj.io` in `.metadata.finalizers` preventing a deletion for any application references.
 
@@ -367,7 +367,7 @@ spec:
   - '*'
 ```
 
-## Application.v1alpha1.argoproj.io
+## Applications.argoproj.io
 
 Define `Application`s with `helm.sh/resource-policy: keep` and `argocd.argoproj.io/sync-options: Delete=false,Prune=false` in `.metadata.annotations`, especially `Application`s creating child `Application`s with the "App of Apps" approach. Define `Application`s with `.spec.syncPolicy.automated.prune: false` and `.spec.syncPolicy.automated.allowEmpty: false`, especially for critical applications, except `Application`s creating child `Application`s with the "App of Apps" approach. Prefer `.spec.syncPolicy.syncOptions.ServerSideApply: true` for resource annotation limit of `kubectl.kubernetes.io/last-applied-configuration`, multiple owners and actors of resource fields, and concurrent management of controllers.
 
@@ -397,7 +397,6 @@ spec:
       valueFiles:
         - $values/apps/<app>/values.yaml
   - repoURL: https://<hostname>/argocd.git
-    path: .
     targetRevision: main
     ref: values
   syncPolicy:
