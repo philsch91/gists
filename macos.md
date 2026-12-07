@@ -262,6 +262,12 @@ defaults write com.apple.finder CreateDesktop 0
 defaults write com.apple.dock slow-motion-allowed -bool true # && killall Dock
 ```
 
+## Mail
+```
+defaults write com.apple.mail DisableInlineAttachmentViewing -boolean YES
+defaults write com.apple.mail DisableInlineAttachmentViewing -boolean NO
+```
+
 ## powermetrics
 
 ```
