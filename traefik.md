@@ -157,14 +157,17 @@ spec:
         from: All
 ```
 
-## Middleware.v1alpha1.traefik.io
+## middlewares.traefik.io
 ```
+kubectl get crd/middlewares.traefik.io -o jsonpath='{.spec.versions[?(@.name=="v1alpha1")].schema.openAPIV3Schema.properties.spec.properties}' | jq -r 'keys[]'
+---
 # pwgen
 echo "plain-text password: $(pwgen -y -s 32 1)"
 # htpasswd
-# -n = display results on stdout, -B = bcrypt encryption
-echo $(htpasswd -nB <username>)
+# -n = display results on stdout, -b = batch (non-interactive) mode, -B = bcrypt encryption
 ## Insert your plain-text password when prompted
+echo $(htpasswd -nB <username>)
+echo $(htpasswd -nbB <username> <password>)
 ## Example output: <username>:$2y$05$vI7Ea8K3XJcMToY68...
 kubectl -n app-namespace create secret generic app-basic-auth-secret \
   --from-literal=users="<username>:$2y$05$vI7Ea8K3XJcMToY68..."
