@@ -336,13 +336,46 @@ Developer: Reload Window # reload extension host, java.configuration.runtimes an
 F1 > Python: Select Interpreter > .venv/bin/python
 F1 > Developer: Reload Window
 
-# <dir>/.vscode/settings.json
+# 1. python.envFile in settings.json
+# 2. envFile in launch.json
+# 3. env in launch.json
+
+1. <dir>/.vscode/settings.json
 {
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
     "python.defaultInterpreterPath2": "/mnt/c/dev/app-python-venv/bin/python",
     "python.analysis.extraPaths": ["${workspaceFolder}/.venv/lib/python3.12/site-packages"],
     "python.terminal.useEnvFile": true,
     "python.envFile": "${workspaceFolder}/.env"
+}
+
+2. <dir>/.vscode/launch.json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug API Server",
+            "type": "debugpy",
+            "request": "launch",
+            "env": {
+                "BASIC_AUTH_CREDENTIALS": "user:pwd",
+                "JWT_SECRET_KEY": "mySecretKey"
+            },
+            "program": "${workspaceFolder}/api_server.py",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Debug API Server 2",
+            "type": "debugpy",
+            "request": "launch",
+            "envFile": "${workspaceFolder}/.env",
+            "env": {
+                "JWT_SECRET_KEY": "mySecretKey"
+            },
+            "program": "${workspaceFolder}/api_server.py",
+            "console": "integratedTerminal"
+        }
+    ]
 }
 ```
 
