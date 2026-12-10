@@ -82,18 +82,23 @@ python -m pip list
 sudo apt install python3.8-venv
 sudo apt install python3.12-venv
 cd $HOME/dev
-python3 -m venv (/path/to/new/)virtualenvironment
+python3 -m venv (/path/to/new/)virtualenvironment [--without-pip]
 source (/path/to/new/)virtualenvironment/bin/activate
 echo $VIRTUAL_ENV
 which python
-# install pip in virtual environment without affecting system (OS) Python
+which pip
+
+# install pip in virtual environment created with `--without-pip` and without affecting system (OS) Python
 python -m ensurepip --default-pip
-...
+which pip
+
+# install pip-tools in virtual environment
 python -m pip install pip-tools
 which pip-compile
 pip-compile --generate-hashes --allow-unsafe [--upgrade-package aiohttp --upgrade-package yarl] --output-file requirements.txt requirements.in
 pip-compile --generate-hashes --allow-unsafe [--upgrade-package pyasn1 --constraint requirements.in] --output-file requirements-pyasn1.txt requirements-pyasn1.in
 # copy only the generated `pyasn1==...` line and all of its hashes from requirements-pyasn1.txt into requirements.txt, while keeping the lockfile comments in requirements.txt for package graph tracing, and use `pip install --no-cache-dir --require-hashes --no-deps -r requirements.txt`
+
 # option 1
 pip install -r requirements.txt
 pip list
