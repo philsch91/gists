@@ -3,6 +3,56 @@
 ## OpenID well-known endpoints
 - https://auth-service-hostname/.well-known/openid-configuration
 
+```
+{
+  "introspection_endpoint": "https://auth-service-hostname/oauth/token_info",
+  "issuer": "https://auth-service-hostname/oauth/",
+  "authorization_endpoint": "https://auth-service-hostname/oauth/authorize",
+  "userinfo_endpoint": "https://auth-service-hostname/oauth/userinfo",
+  "token_endpoint": "https://auth-service-hostname/oauth/token",
+  "end_session_endpoint": "https://auth-service-hostname/oauth/logout",
+  "revocation_endpoint": "https://auth-service-hostname/oauth/revoke",
+  "response_types_supported": [
+    "code",
+    "id_token"
+  ],
+  "revocation_endpoint_auth_methods_supported": [
+    "client_secret_post",
+    "client_secret_basic"
+  ],
+  "grant_types_supported": [
+    "authorization_code",
+    "refresh_token",
+    "client_credentials",
+    "urn:ietf:params:oauth:grant-type:device_code",
+    "urn:ietf:params:oauth:grant-type:jwt-bearer",
+    "urn:ietf:params:oauth:grant-type:token-exchange"
+  ],
+  "scopes_supported": [
+    "openid",
+    "profile",
+    "email",
+    "groups",
+    "absa",
+    "ioda",
+    "serv",
+    "ku",
+    "ws",
+    "ma",
+    "ra",
+    "empl",
+    "abs",
+    "epac",
+    "supervisor",
+    "hrdata",
+    "fndacl",
+    "gidsid",
+    "idpfa",
+    "charging"
+  ]
+}
+```
+
 ## Authorization Code Grant Flow
 
 Token request:
@@ -31,6 +81,28 @@ Get token request:
     "client_id": "",
     "client_secret": ""
 }
+```
+
+### Windows Authorization Code Grant Flow
+```
+# 1
+## cmd.exe
+### CertHash(sha1) = Thumbprint
+certutil -user -store My | findstr /i /c:"Subject:" /c:"Cert Hash(sha1)" /c:"NotAfter"
+## powershell.exe
+powershell -NoProfile -Command "Get-ChildItem Cert:\CurrentUser\My | Select Subject,SerialNumber,NotAfter,Thumbprint,HasPrivateKey | Format-List"
+
+# 2
+curl.exe -V | findstr /i schannel
+
+# 3 login request
+## for authorization code
+curl.exe -Ss -i --cert "CurrentUser\MY\<cert-thumbprint>" "https://<authorization-endpoint>?response_type=code&client_id=<client-id>&redirect_uri=http%3A%2F%2Flocalhost%3A8085%2Fcallback&scope=openid%20profile%20email%20groups"
+
+# 4 token request
+curl.exe -Ss -X POST "https://<token-endpoint>" -u "<client-id>:<client-secret>" -d "grant_type=authorization_code" -d "code=<authorization-code>" --data-urlencode "redirect_uri=http://localhost:8085/callback"
+
+# {"access_token":"","refresh_token":"","scope":"openid profile email groups","id_token":"","token_type":"bearer","expires_in":14400,"rt_expires_in":7776000}
 ```
 
 ## Implicit Code Grant Flow
