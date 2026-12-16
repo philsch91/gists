@@ -43,7 +43,7 @@ wsl hostname -I
 # Download with PS
 Invoke-WebRequest -Uri https://aka.ms/wslubuntu2004 -OutFile ubuntu-2004.Appx -UseBasicParsing
 # Download with curl
-curl.exe -LR -o ubuntu-2004.Appx https://aka.ms/wslubuntu2204
+curl.exe -LR -o ubuntu-2204.Appx https://aka.ms/wslubuntu2204
 # Install with Add-AppxPackage
 ```
 
