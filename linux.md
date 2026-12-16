@@ -49,6 +49,16 @@ find . -type f -print0 | xargs -0 grep <regex>
 grep -rl [-I] <old-string> . [--exclude-dir=.git] | xargs sed -i 's/<old-string>/<new-string>/g'
 ```
 
+## chroot
+```
+# 1. single command (specific process and child processes)
+chroot <new-root> [<command <arg>>]
+# 2. shell invocation
+chroot /mnt/new-root /bin/bash [-c "apt update && apt install -y curl"]
+# 3. open interactive shell
+chroot /mnt/new-root
+```
+
 ## useradd
 ```
 # useradd = low-level, predictable, scriptable, widely available
