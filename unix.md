@@ -42,3 +42,10 @@ Redirect only STDOUT to /dev/null, while STDERR is redirected to STDOUT, which i
 ```
 command 2>&1 >/dev/null
 ```
+
+## rsync
+```
+# -a = archive, -v = verbose, -n = dry-run, -hh = human readable
+rsync -avn -hh --stats --ignore-existing --no-perms --no-owner --no-group /path/to/Documents-cp/ /path/to/Documents/
+rsync -av -hh --progress --ignore-existing --no-perms --no-owner --no-group /path/to/Documents-cp/ /path/to/Documents/
+```
