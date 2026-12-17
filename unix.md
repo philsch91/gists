@@ -43,6 +43,18 @@ Redirect only STDOUT to /dev/null, while STDERR is redirected to STDOUT, which i
 command 2>&1 >/dev/null
 ```
 
+## gpg
+```
+gpg --full-generate-key
+gpg --export <key-id(email-address)> > public.key
+gpg --export <key-id(email-address)> | base64 [-w 0] > publicbase64.key
+gpg --export-secret-keys <key-id(email-address)> > private.key
+
+## gpg --decrypt
+gpg --import private.key
+echo "<encrypted-secret>" | base64 -d | gpg --decrypt
+```
+
 ## rsync
 ```
 # -a = archive, -v = verbose, -n = dry-run, -hh = human readable
