@@ -83,11 +83,8 @@ cat /etc/passwd | grep <username>
 cat /etc/shadow | grep <username>
 cat /etc/pam.d/passwd | grep <username>
 # 5
-## user can execute on all hosts without a password all commands
-## explanation for user priviledge definition, use visudo
-echo "<username>    ALL = NOPASSWD: ALL" >>/etc/sudoers
-## or
-echo "<username>    ALL = NOPASSWD: ALL" >>/etc/sudoers.d/10-users
+## `<username> ALL=(<user>:<group>) NOPASSWD` allows sudo with any user (sudo -u <username>) and any group (sudo -g <group>)
+echo "<username> ALL=(ALL:ALL) NOPASSWD: ALL" >>/etc/sudoers.d/10-users
 ## or
 sudo usermod -aG sudo <username>
 # 6
