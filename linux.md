@@ -180,6 +180,17 @@ groups [<username>] | grep "sudo"
 sudo -k
 # become root via sudo
 sudo su -
+# sudoers
+## use `visudo` for explanation of user priviledge definition
+### user can execute on all hosts without a password all commands
+### `<username> ALL=(<user>:<group>) NOPASSWD` allows sudo with any user (sudo -u <username>) and any group (sudo -g <group>)
+echo "<username> ALL=(ALL:ALL) NOPASSWD: ALL" >>/etc/sudoers
+## or
+echo "<username> ALL=(ALL:ALL) NOPASSWD: ALL" >>/etc/sudoers.d/10-users
+
+### `<username> ALL = NOPASSWD` allows root only (sudo -u root)
+echo "<username> ALL = NOPASSWD: ALL" >>/etc/sudoers
+echo "<username> ALL = NOPASSWD: ALL" >>/etc/sudoers.d/10-users
 ```
 
 ## chown
