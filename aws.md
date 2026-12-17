@@ -125,6 +125,26 @@ aws configure get profile.$1.sso_start_url
 aws configure get profile.$1.sso_region
 
 aws configure sso --profile $1
+
+# ~/.aws/config
+[sso-session <org>-sso-session]
+sso_start_url = https://<org>.awsapps.com/start
+sso_region = eu-central-1
+sso_registration_scopes = sso:account:access
+
+[profile <org>-sso-profile]
+sso_start_url = https://<org>.awsapps.com/start
+sso_account_id = 025337410881
+sso_role_name = InfraAdmin
+sso_region = eu-central-1
+region = eu-central-1
+
+[profile <org>-sso-session-profile]
+sso_session = <org>-sso-session
+sso_account_id = 025337410881
+sso_role_name = InfraAdmin
+sso_region = eu-central-1
+region = eu-central-1
 ```
 
 ## sso
@@ -132,8 +152,7 @@ aws configure sso --profile $1
 # TODO: review export-credentials
 aws configure export-credentials --profile default | jq -r '.SecretAccessKey|.SessionToken'
 aws sso list-accounts --access-token <access-token>
-aws sso login --profile <profile-name>
-#
+## aws sso login --profile
 1. aws sso login --profile <profile-name>
 # `aws sso login` does not set the AWS_PROFILE var
 # and use the sso_role_name of the profile
@@ -145,6 +164,9 @@ aws sso login --profile <profile-name>
 5. export AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN
 6. aws sts get-caller-identity
 7. aws configure export-credentials
+
+## aws sso login --session-name
+1. aws sso login --session-name <session-name>
 ```
 
 ## EC2
@@ -226,6 +248,7 @@ aws eks describe-cluster --name <cluster-name> | jq -r '.cluster.resourcesVpcCon
 aws eks describe-cluster --name <cluster-name> | jq -r '.cluster.resourcesVpcConfig.publicAccessCidrs'
 aws eks describe-cluster --name <cluster-name> | jq -r .cluster.certificateAuthority.data | base64 -d
 aws eks describe-cluster --name <cluster-name> | jq -r .cluster.endpoint
+aws eks describe-cluster --name <cluster-name> --query 'cluster.encryptionConfig'
 
 aws eks list-identity-provider-configs --cluster-name <cluster-name> [--region <region>]
 
