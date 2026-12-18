@@ -222,11 +222,14 @@ terraform [-chdir=terraform/aws] state list
 terraform version
 
 # init
-[echo yes |] terraform [-chdir=terraform/aws] init [-backend-config backend.tfvars]
+[echo yes |] terraform [-chdir=terraform/aws] init [-upgrade] [-backend-config backend.tfvars]
 
 INIT_EXIT_CODE=$?
 
 echo "Terraform init exit code: ${INIT_EXIT_CODE}"
+
+# providers
+terraform providers
 
 # fmt
 terraform fmt [-check] [-recursive] resource.tf
@@ -242,6 +245,12 @@ terraform workspace select "<workspace-name(ap-southeast-2-tf-backend)>" || terr
 
 # state list
 terraform [-chdir=terraform/aws] state list
+
+# state pull
+terraform state pull > tf-state-backup.tfstate
+
+# state rm
+terraform state rm aws_iam_role_policy.eks_read_only
 
 # plan
 terraform [-chdir=terraform/aws] plan [-destroy] [-input=false] [-var-file="testing.tfvars(.json)"] [-var 'name=value'] [-var 'listname=["a", "b", "c"]'] [-out terraform.tfplan] [-detailed-exitcode]
