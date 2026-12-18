@@ -186,6 +186,11 @@ docker image tag <registry-host>:<port>/<repo>/<image-name>:<tag1> <registry-hos
 docker image push <registry-host>:<port>/<repo>/<image-name>:<tag2>
 ```
 
+## compose
+```
+docker compose -f <file-name(docker-compose.yaml)> up [--no-color >compose.log 2>&1 &]
+```
+
 ## skopeo
 ```
 docker login <docker-registry-uri-1>
