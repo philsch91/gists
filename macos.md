@@ -255,11 +255,20 @@ mv /System/Library/LaunchAgents/com.apple.SoftwareUpdateNotificationManager.plis
 
 ```
 defaults write com.apple.finder CreateDesktop 0
+defaults write com.apple.finder ShowPathbar -bool true
+defaults write com.apple.finder ShowStatusBar -bool true
 ```
 
 ## Dock
 ```
 defaults write com.apple.dock slow-motion-allowed -bool true # && killall Dock
+```
+
+## WindowManager
+```
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+defaults write com.apple.WindowManager StandardHideDesktopIcons -bool false
+defaults write com.apple.WindowManager StageManagerHideDesktopIcons -bool true
 ```
 
 ## Mail
