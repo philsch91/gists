@@ -463,6 +463,8 @@ aws s3control describe-job \
 
 ## SecretsManager
 ```bash
+aws secretsmanager list-secrets
+
 KUBE_CONFIG_STRING="$(cat </path/to/kube/config> | jq -Rs .)"
 aws secretsmanager create-secret \
   --name <config-secret-path> \
