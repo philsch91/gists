@@ -349,3 +349,34 @@ tmutil delete /Volumes/<volume-name>/Backups.backupdb/<backup-file>
 ```
 apachectl [start|stop|restart|graceful|status|fullstatus|configtest]
 ```
+
+## g++
+```
+# -g = debug symbols, generates <executable-file>.dSYM
+g++ [-g] [-O2] <file-name>.cpp -o <executable-file>
+
+# -c = compile and assemble source file (.cpp) into unlinked object file (.o)
+g++ -g -c <file-name>.cpp -o <file-name>.o
+
+# -S = outputs assembly
+g++ -S <file-name>.cpp [-o <file-name>.s]
+g++ -S -O2 <file-name>.cpp -o - | c++filt > <file-name>.s
+g++ -S -g -fverbose-asm -masm=intel <file-name>.cpp -o <file-name>.asm
+g++ -S -g -fverbose-asm -masm=intel <file-name>.cpp -o - | c++filt > <file-name>.asm
+g++ -S -g -fverbose-asm -masm=intel <file-name>.cpp -o - | c++filt --strip-underscore | grep -vE '^\s*\.(cfi_|loc|file|section|p2align|globl|build_version|subsections_via_symbols|addrsig)' > <file-name>.asm
+```
+
+## objdump
+```
+-d = disassemble, -C = demangle C++ symbols
+--source = interleave C++ lines directly above assembly instructions
+objdump -d -C --source [--dsym=<executable-file>.dSYM/Contents/Resources/DWARF/<executable-file>] ./<executable-file> > <file-name>.asm
+
+# g++ -g -c <file-name>.cpp -o <file-name>.o
+objdump -d -C --source --x86-asm-syntax=intel <file-name>.o > <file-name>.asm
+```
+
+## lldb
+```
+lldb -b -o "disassemble --source --flavor|-F intel --name main" ./<executable-file> > <executable-file>.asm
+```
