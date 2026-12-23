@@ -907,6 +907,20 @@ spec:
 
 ## Karpenter
 
+### EC2NodeClass.karpenter.k8s.aws
+```
+# .spec.subnetSelectorTerms
+## should match `aws eks describe-cluster --name <name> | jq -r '.cluster.resourcesVpcConfig.subnetIds'`
+kubectl get ec2nodeclass <name> -o jsonpath='{.spec.subnetSelectorTerms}'
+### [{"id":"subnet-1234"},{"id":"subnet-5678"}]
+
+# .spec.securityGroupSelectorTerms
+## consider `aws eks describe-cluster --name <name> | jq -r '.cluster.resourcesVpcConfig.clusterSecurityGroupId'`
+## consider `aws eks describe-cluster --name <name> | jq -r '.cluster.resourcesVpcConfig.securityGroupIds'`
+## security groups for worker nodes with port 10250 for k8s control plane, and 2049 for NFS and EFS
+kubectl get ec2nodeclass <name> -o jsonpath='{.spec.securityGroupSelectorTerms}'
+```
+
 ### NodePool
 
 It is recommended to create NodePools that are mutually exclusive. So no `Pod` should match multiple NodePools. If multiple NodePools are matched, Karpenter will use the `NodePool` with the highest weight.
