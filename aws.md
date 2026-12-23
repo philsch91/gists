@@ -346,9 +346,15 @@ aws ec2 describe-images --image-ids <ami-id> --query "Images[*].{OwnerId:OwnerId
 aws ec2 describe-images --image-ids <ami-id> --query "Images[0].OwnerId" --region eu-central-1 --output text
 ```
 
+### ENIConfig.crd.k8s.amazonaws.com
+```
+kubectl get eniconfig.crd.k8s.amazonaws.com -A
+kubectl get eniconfig/<pods-subnet-az-name|<nodes-subnet-id>> -o jsonpath='{"subnet: "}{.spec.subnet}{"\n"}{"securityGroups: "}{range .spec.securityGroups[*]}{@}{" "}{end}{"\n"}'
+```
+
 ### EKS + EC2 Windows
 ```
-k -n kube-system get cm/amazon-vpc-cni -o jsonpath='{.data.enable-windows-ipam}'
+kubectl -n kube-system get cm/amazon-vpc-cni -o jsonpath='{.data.enable-windows-ipam}'
 
 # EC2Launch
 Get-Content C:\ProgramData\Amazon\EC2Launch\log\agent.log
