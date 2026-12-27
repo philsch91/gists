@@ -66,6 +66,7 @@ sysctl iogpu.wired_limit_mb
 sudo sysctl iogpu.wired_limit_mb=32768
 # reset iogpu.wired_limit_mb to default (70% of memory size)
 sudo sysctl iogpu.wired_limit_mb=0
+sysctl machdep.xcpm
 ```
 
 ## chpass (chsh, chfn)
@@ -379,4 +380,30 @@ objdump -d -C --source --x86-asm-syntax=intel <file-name>.o > <file-name>.asm
 ## lldb
 ```
 lldb -b -o "disassemble --source --flavor|-F intel --name main" ./<executable-file> > <executable-file>.asm
+```
+
+## csrutil
+```
+csrutil status
+# use csrutil in recovery mode booted with cmd + r
+csrutil disable
+csrutil enable [--without kext]
+```
+
+## kextcache
+```
+# kextcache -i|-invalidate <os-volume>
+sudo touch /Library/Extensions
+kextcache -i /
+```
+
+## kextstat
+```
+# check if kext is loaded
+kextstat | grep -i <keyword>
+```
+
+## log
+```
+log show --predicate 'eventMessage CONTAINS[c] "CPUTune"' --last 1h
 ```
