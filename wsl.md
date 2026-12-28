@@ -90,6 +90,7 @@ sudo usermod -aG sudo <username>
 # 6
 echo "[user]\ndefault=<username>\n" >>/etc/wsl.conf
 echo "[network]\ngenerateResolvConf=false" >>/etc/wsl.conf
+# optional: echo "[automount]\noptions=\"metadata\"" >>/etc/wsl.conf
 # 7
 exit
 ## or in PowerShell
