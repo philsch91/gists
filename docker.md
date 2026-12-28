@@ -33,6 +33,11 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
 
+### /etc/systemd/system/multi-user.target.wants/docker.service + systemctl enable
+```
+sudo systemctl enable --now docker
+```
+
 ### Dockerfile
 ```
 FROM registry.access.redhat.com/ubi9/ubi:latest
