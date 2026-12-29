@@ -127,6 +127,14 @@ aws configure get profile.$1.sso_region
 aws configure sso --profile $1
 
 # ~/.aws/config
+[default]
+sso_start_url = https://<org>.awsapps.com/start
+sso_account_id = 012345678910
+sso_role_name = InfraAdmin
+sso_region = eu-central-1
+region=eu-central-1
+output=json
+
 [sso-session <org>-sso-session]
 sso_start_url = https://<org>.awsapps.com/start
 sso_region = eu-central-1
@@ -134,17 +142,23 @@ sso_registration_scopes = sso:account:access
 
 [profile <org>-sso-profile]
 sso_start_url = https://<org>.awsapps.com/start
-sso_account_id = 025337410881
+sso_account_id = 012345678910
 sso_role_name = InfraAdmin
 sso_region = eu-central-1
 region = eu-central-1
 
 [profile <org>-sso-session-profile]
 sso_session = <org>-sso-session
-sso_account_id = 025337410881
+sso_account_id = 012345678910
 sso_role_name = InfraAdmin
 sso_region = eu-central-1
 region = eu-central-1
+
+[profile test]
+source_profile = <section([...])-in-home/.aws/credentials>
+role_arn = arn:aws:iam::012345678910:role/admin-assumerole
+region=eu-central-1
+output=json
 ```
 
 ## sso
