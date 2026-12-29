@@ -14,6 +14,7 @@ conan version
 deactivate
 ## option 2: install with pip in venv
 $HOME/dev/conan-python-venv/bin/pip install conan|conan==2.26.2
+$HOME/dev/conan-python-venv/bin/conan version
 
 # Windows
 ## create virtual environment
