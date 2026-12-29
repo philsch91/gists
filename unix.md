@@ -8,6 +8,7 @@
 - /usr/bin # macOS SIP
 - ~/.local/bin
 - ~/.local/share/<app>
+- /etc/group
 
 ## Variables
 ```
