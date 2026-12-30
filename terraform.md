@@ -277,10 +277,17 @@ terraform [-chdir=terraform/aws] plan [-destroy] [-input=false] [-var-file="test
 
 PLAN_EXIT_CODE=$?
 
+# exit code 1 indicates error
 # exit code 2 indicates success and changes to apply
-if [ ${PLAN_EXIT_CODE} -ne 2 ]; then
-    echo "Error during terraform plan."
+if [ ${PLAN_EXIT_CODE} -ne 0 ] && [ ${PLAN_EXIT_CODE} -ne 2 ]; then
+    echo "Error during terraform plan"
     exit 1
+fi
+
+# exit code 0 indicates no changes to apply
+if [ ${PLAN_EXIT_CODE} -eq 0 ]; then
+    echo "No changes to apply"
+    exit ${PLAN_EXIT_CODE}
 fi
 
 # apply
