@@ -46,12 +46,21 @@ terraform {
 }
 
 provider "aws" {
+  region  = var.region
+  profile = var.profile != "" ? var.profile : null
+
   # assume_role {
   #   role_arn     = var.role_arn
-  #   session_name = "terraform-deploy"
+  #   session_name = "terraform-session"
   # }
-  # profile = var.profile
-  region  = var.region
+
+  dynamic "assume_role" {
+    for_each = var.assume_role_arn != "" ? [var.assume_role_arn] : []
+    content {
+      role_arn     = assume_role.value
+      session_name = "terraform-session"
+    }
+  }
 }
 ```
 
