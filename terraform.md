@@ -222,7 +222,18 @@ terraform [-chdir=terraform/aws] state list
 terraform version
 
 # init
-[echo yes |] terraform [-chdir=terraform/aws] init [-upgrade] [-backend-config backend.tfvars]
+[echo yes |] terraform [-chdir=terraform/aws] init [-reconfigure|-migrate-state] [-upgrade] [-backend-config backend.tfvars]
+# 1. create local backend in .terraform dir with no terraform backend block in config.tf
+terraform init -reconfigure
+# 2. migrate local backend in terraform.tfstate.d/<workspace>/terraform.tfstate dir
+# to remote backend defined in terraform backend block, with key and region, in config.tf
+# and -backend-config file, with bucket, region, encrypt, use_lockfile.
+## option 1
+echo yes | terraform init -backend-config backend-config.tfvars
+## option 2
+terraform init -migrate-state -backend-config backend-config.tfvars
+# initialize if backend exists and no migration is expected
+terraform init -backend-config backend-config.tfvars
 
 INIT_EXIT_CODE=$?
 
