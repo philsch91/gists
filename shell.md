@@ -46,6 +46,87 @@ function set_default_gitconfig() {
 }
 ```
 
+## trap
+```
+restore_config() {
+  echo "Restoring config.tf from backend-backup/ after early exit."
+  cp -v backup/config.tf config.tf
+}
+
+trap restore_config EXIT
+
+fail() {
+  echo "Error: $1" >&2
+  exit 1
+}
+
+require_value() {
+  # $1 = flag name (for the error message)
+  # $2 = number of args remaining in the outer loop, before shifting
+  # $3 = the candidate value (the outer loop $2)
+  if [ "$2" -lt 2 ]; then
+    echo "Error: $1 requires a value."
+    exit 1
+  fi
+  case "$3" in
+    -*)
+      echo "Error: $1 requires a value, but got '$3' which looks like another flag."
+      exit 1
+      ;;
+  esac
+}
+
+role_arn_arg=false
+force_init_arg=false
+verbose_arg=false
+
+while [ $# -gt 0 ]; do
+    echo "Remaining arguments: $#"
+    echo "1: $1"
+    case "$1" in
+      --role-arn)
+        require_value "--role-arn" "$#" "$2"
+        role_arn_arg=true
+        ROLE_ARN="$2"
+        shift 2
+        ;;
+      --force-init)
+        force_init_arg=true
+        shift 1
+        ;;
+      -v)
+        verbose_arg=true
+        # set -x
+        shift 1
+        ;;
+      --verbose)
+        verbose_arg=true
+        # set -x
+        shift 1
+        ;;
+      # -h)
+      #     help
+      #     ;;
+      # --help)
+      #     help
+      #     ;;
+      *)
+        echo "Unknown option: $1"
+        # help
+        shift
+        ;;
+    esac
+done
+
+if [ "${verbose_arg}" = "true" ]; then
+  echo "ROLE_ARN: ${ROLE_ARN}"
+fi
+
+if [ "${role_arn_arg}" = "true" ] && [ -z "${ROLE_ARN}" ]; then
+  fail "ROLE_ARN var is '${ROLE_ARN}'"
+fi
+```
+
 ## declare (bash)
 ```
 declare -r (=read-only) -x (=export) <variable-name>=<value> # declare read-only exported variable
